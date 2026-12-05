@@ -1,6 +1,7 @@
 let inputEl = document.getElementById("searchInput");
 let searchResultEl = document.getElementById("searchResults");
 let spinnerEl = document.getElementById("spinner");
+let submitBtnEl = document.getElementById("submitBtn");
 
 function createAndAppendSearchResult(result) {
     let {
@@ -45,7 +46,7 @@ function displayResults(search_results) {
 }
 
 function searching(event) {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" || event.type === "click") {
         spinnerEl.classList.toggle("d-none");
         searchResultEl.textContent = "";
         let inputValue = inputEl.value;
@@ -66,3 +67,4 @@ function searching(event) {
     }
 }
 inputEl.addEventListener("keydown", searching);
+submitBtnEl.addEventListener("click", searching);
